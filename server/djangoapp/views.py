@@ -95,3 +95,99 @@ def get_cars(request):
     ]
 
     return JsonResponse({"CarModels": cars})
+
+
+from .restapis import (
+    get_request,
+    analyze_review_sentiments,
+    post_review
+)
+from requests.exceptions import RequestException
+
+
+@require_GET
+def get_dealerships(request, state="All"):
+    endpoint = "/fetchDealers"
+
+    if state != "All":
+        endpoint += "/" + state
+
+    try:
+        dealerships = get_request(endpoint)
+        return JsonResponse({
+            "status": 200,
+            "dealers": dealerships
+        })
+    except (RequestException, ValueError):
+        return JsonResponse({
+            "status": 502,
+            "message": "Backend unavailable"
+        }, status=502)
+
+
+@require_GET
+def get_dealer_details(request, dealer_id):
+    try:
+        dealer = get_request(f"/fetchDealer/{dealer_id}")
+        return JsonResponse({
+            "status": 200,
+            "dealer": dealer
+        })
+    except (RequestException, ValueError):
+        return JsonResponse({
+            "status": 502,
+            "message": "Backend unavailable"
+        }, status=502)
+
+
+@require_GET
+def get_dealer_reviews(request, dealer_id):
+    try:
+        reviews = get_request(
+            f"/fetchReviews/dealer/{dealer_id}"
+        )
+
+        for review in reviews:
+            sentiment = analyze_review_sentiments(
+                review["review"]
+            )
+            review["sentiment"] = sentiment["sentiment"]
+
+        return JsonResponse({
+            "status": 200,
+            "reviews": reviews
+        })
+    except (RequestException, ValueError, KeyError):
+        return JsonResponse({
+            "status": 502,
+            "message": "Review service unavailable"
+        }, status=502)
+
+
+@csrf_exempt
+@require_POST
+def add_review(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({
+            "status": 403,
+            "message": "Unauthorized"
+        }, status=403)
+
+    try:
+        data = json.loads(request.body)
+        response = post_review(data)
+
+        return JsonResponse({
+            "status": 200,
+            "message": "Review added successfully"
+        })
+    except (ValueError, TypeError):
+        return JsonResponse({
+            "status": 400,
+            "message": "Invalid review data"
+        }, status=400)
+    except RequestException:
+        return JsonResponse({
+            "status": 502,
+            "message": "Error in posting review"
+        }, status=502)
