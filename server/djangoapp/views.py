@@ -1,6 +1,12 @@
+from requests.exceptions import RequestException
+from .restapis import (
+    get_request,
+    analyze_review_sentiments,
+    post_review
+)
 import json
 import logging
-from .models import CarMake, CarModel
+from .models import CarModel
 from .populate import initiate
 
 from django.http import JsonResponse
@@ -97,14 +103,6 @@ def get_cars(request):
     return JsonResponse({"CarModels": cars})
 
 
-from .restapis import (
-    get_request,
-    analyze_review_sentiments,
-    post_review
-)
-from requests.exceptions import RequestException
-
-
 @require_GET
 def get_dealerships(request, state="All"):
     endpoint = "/fetchDealers"
@@ -175,7 +173,7 @@ def add_review(request):
 
     try:
         data = json.loads(request.body)
-        response = post_review(data)
+        post_review(data)
 
         return JsonResponse({
             "status": 200,
