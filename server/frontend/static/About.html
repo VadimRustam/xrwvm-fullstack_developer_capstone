@@ -1,68 +1,63 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <!-- Link the style sheet here -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us - Best Cars Dealership</title>
+  <link rel="stylesheet" href="/static/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
-<div>
-  <nav class="navbar navbar-expand-lg navbar-light" style="background-color:darkturquoise; height: 1in;">
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light" style="background-color:darkturquoise; min-height:1in;">
     <div class="container-fluid">
-      <h2 style="padding-right: 5%;">Dealerships</h2>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarText">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link" style="font-size: larger;" aria-current="page" href="/">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link active" style="font-size: larger;" href="/about">About Us</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" style="font-size: larger;" href="/contact">Contact Us</a>
-          </li>
-        </ul>
-      </div>
+      <h2 style="padding-right:5%;">Dealerships</h2>
+      <ul class="navbar-nav flex-row gap-3">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="/about/">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact/">Contact Us</a></li>
+      </ul>
     </div>
   </nav>
-  
-    <div class="card" style="width: 80%;margin: auto; margin-top:5%;">
-      <div class="banner" name="about-header">
-      <!-- Insert header information here -->
-      </div>
-      <div style="display: flex;flex-direction: row; margin:auto">
-      <div class="card" style="width: 30%;">
-        <img class="card-img-top" src="/static/person.png" alt="Card image">
-        <div class="card-body">
-          <p class="title">Person1</p>
-          <p>Person1 Title</p>
-          <p class="card-text">Some text that explains the person1 in about 2 short sentences</p>
-          <p>person1@example.com</p>
+
+  <main class="container py-5">
+    <div class="banner text-center mb-5" name="about-header">
+      <h1>About Us</h1>
+      <p>Welcome to Best Cars dealership, home to the best cars in North America. We deal in selling domestic and imported cars at reasonable prices.</p>
+      <p>Meet our dedicated team of automotive professionals.</p>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-center gap-4">
+      <div class="card m-0 p-3 shadow-sm" style="width:300px;">
+        <img class="card-img-top rounded-circle" src="/static/michael.jpg" alt="Michael Anderson" style="width:128px;height:128px;object-fit:cover;">
+        <div class="card-body text-center">
+          <h3 class="title">Michael Anderson</h3>
+          <h5>General Manager</h5>
+          <p class="card-text">Michael oversees dealership operations and ensures excellent customer service. He has over 15 years of automotive industry experience.</p>
+          <a href="mailto:michael@example.com">michael@example.com</a>
         </div>
       </div>
 
-      <div class="card" style="width: 30%;">
-        <img class="card-img-top" src="/static/person.png" alt="Card image">
-        <div class="card-body">
-          <p class="title">Person2</p>
-          <p>Person2 Title</p>
-          <p class="card-text">Some text that explains the person2 in about 2 short sentences</p>
-          <p>person2@example.com</p>
+      <div class="card m-0 p-3 shadow-sm" style="width:300px;">
+        <img class="card-img-top rounded-circle" src="/static/sarah.jpg" alt="Sarah Mitchell" style="width:128px;height:128px;object-fit:cover;">
+        <div class="card-body text-center">
+          <h3 class="title">Sarah Mitchell</h3>
+          <h5>Sales Manager</h5>
+          <p class="card-text">Sarah helps customers find vehicles that match their needs and budget. She leads our sales team and manages customer relationships.</p>
+          <a href="mailto:sarah@example.com">sarah@example.com</a>
         </div>
       </div>
 
-      <div class="card" style="width: 30%;">
-        <img class="card-img-top" src="/static/person.png" alt="Card image">
-        <div class="card-body">
-          <p class="title">Person3</p>
-          <p>Person3 Title</p>
-          <p class="card-text">Some text that explains the person3 in about 2 short sentences</p>
-          <p>person3@example.com</p>
+      <div class="card m-0 p-3 shadow-sm" style="width:300px;">
+        <img class="card-img-top rounded-circle" src="/static/david.jpg" alt="David Thompson" style="width:128px;height:128px;object-fit:cover;">
+        <div class="card-body text-center">
+          <h3 class="title">David Thompson</h3>
+          <h5>Service Manager</h5>
+          <p class="card-text">David manages vehicle maintenance and technical support. He ensures every customer receives reliable after-sales service.</p>
+          <a href="mailto:david@example.com">david@example.com</a>
         </div>
       </div>
     </div>
-    </div>
-    </div>
-    
-</div>
-
+    <p class="text-center text-muted mt-4">Demonstration dealership. Staff profiles are fictional.</p>
+  </main>
+</body>
 </html>
