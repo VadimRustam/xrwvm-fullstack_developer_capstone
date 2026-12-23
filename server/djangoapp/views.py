@@ -1,5 +1,7 @@
 import json
 import logging
+from .models import CarMake, CarModel
+from .populate import initiate
 
 from django.http import JsonResponse
 from django.contrib.auth import login, authenticate, logout
@@ -75,3 +77,21 @@ def registration(request):
         "userName": username,
         "status": "Authenticated"
     })
+
+
+@require_GET
+def get_cars(request):
+    if not CarModel.objects.exists():
+        initiate()
+
+    car_models = CarModel.objects.select_related('car_make')
+
+    cars = [
+        {
+            "CarModel": car_model.name,
+            "CarMake": car_model.car_make.name
+        }
+        for car_model in car_models
+    ]
+
+    return JsonResponse({"CarModels": cars})
